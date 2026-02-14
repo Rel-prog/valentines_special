@@ -1,0 +1,273 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #74b9ff, #fab1a0);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#startBtn {
+    padding: 1em 2em;
+    border-radius:3rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: rgba(245, 63, 63, 0.877);
+    color: white;
+}
+
+
+.scroll-container {
+    width: 400px;
+    height: 200px;       /* visible area */
+    overflow: hidden;    /* hide overflowing content */
+    margin: 20px auto;
+    font-family: monospace;
+    position: relative;
+    margin-bottom: 29rem;
+    margin-left: 5px;
+}
+
+.scroll-content {
+    display: flex;
+    flex-direction: column; /* stack rows vertically */
+    position: absolute;
+    bottom: 0;   
+    color: black;           /* start from bottom */
+}
+
+.row {
+    display: flex;           /* horizontal row */
+    white-space: nowrap;     /* prevent wrapping */
+    line-height: 1.5em;
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+    z-index: 100;
+}
+
+
+
+
+/* Fixed Ground Styling */
+.ground-layers {
+    position: absolute; /* stays at bottom */
+    bottom: 0;          /* always at the bottom */
+    left: 0;
+    width: 100%;        /* full width */
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+}
+
+.grass-top {
+    height: 5vh; /* scales with viewport */
+    background: #27ae60;
+    border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+    box-shadow: 0 -0.5vh 1.5vh rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.soil {
+    height: 8vh; /* scales with viewport */
+    background: #4a3728;
+    flex-shrink: 0;
+}
+
+
+/* Flower Container & Swaying Logic */
+.flower {
+    position: absolute;
+    bottom: 13vh; /* relative to ground */
+    transform-origin: bottom center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    animation: 
+        popUp 1.2s ease-out forwards,
+        windSway 4s ease-in-out infinite alternate;
+}
+
+/* The "Pop" Entry */
+@keyframes popUp {
+    0% { transform: scale(0) translateY(15vh); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* The Wind Sway */
+@keyframes windSway {
+    0% { transform: rotate(-3deg) translateX(-0.5vw); }
+    100% { transform: rotate(5deg) translateX(0.5vw); }
+}
+
+/* Tulip Head */
+.tulip-head {
+    position: relative;
+    width: 7vw;
+    height: 8vw;
+    z-index: 5;
+}
+
+.petal {
+    position: absolute;
+    width: 5vw;
+    height: 6.5vw;
+    border-radius: 50% 50% 20% 20%;
+    bottom: 0;
+}
+
+.petal.left { transform: rotate(-55deg); left: -0.5vw; }
+.petal.right { transform: rotate(55deg); right: -0.5vw; }
+.petal.center { left: 0.5vw; height: 6vw; z-index: 2; filter: brightness(1.1); }
+
+/* Stem and Leaves */
+.stem {
+    background: #2d6a4f;
+    width: 0.8vw;
+    position: relative;
+}
+
+.leaf {
+    position: absolute;
+    width: 5.5vw;
+    height: 5vw;
+    background: #2d6a4f;
+    border-radius: 0 100% 0 100%;
+    top: 50%;
+}
+
+.leaf.left {
+    left: -5.5vw;
+    transform: rotate(-30deg);
+}
+
+.leaf.right {
+    right: -5.5vw;
+    transform: rotate(300deg);
+    top: 30%;
+}
+
+/* Background Hearts */
+.heart {
+    position: absolute;
+    width: 2.5vw;
+    height: 2vw;
+    background: rgba(243, 11, 11, 0.8);
+    transform: rotate(45deg);
+    animation: floatUp 8s linear infinite;
+    z-index: 1;
+}
+.heart::before, .heart::after {
+    content: "";
+    width: 1.5vw;
+    height: 1.5vw;
+    background: inherit;
+    border-radius: 50%;
+    position: absolute;
+}
+.heart::before { top: -0.8vw; left: 0; }
+.heart::after { left: -0.8vw; top: 0; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+}
+
+/* Optional: Adjust flower positions for smaller screens */
+@media screen and (max-width: 768px) {
+    .flower { bottom: 10vh; }
+    .tulip-head { width: 10vw; height: 10vw; }
+    .petal { width: 7vw; height: 8vw; }
+    .stem { width: 1vw; }
+    .leaf { width: 7vw; height: 6vw; }
+    .heart { width: 3vw; height: 2.5vw; }
+
+    .ground-layers {
+    position: absolute; /* stays at bottom */
+    bottom: 0vh;          /* always at the bottom */
+    left: 0;
+    width: 100%;        /* full width */
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+}
+
+.grass-top {
+    height: 5vh; /* scales with viewport */
+    background: #27ae60;
+    border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+    box-shadow: 0 -0.5vh 1.5vh rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.soil {
+    height: 8vh; /* scales with viewport */
+    background: #4a3728;
+    flex-shrink: 0;
+}
+}
+
+/* Very small screens: 400px and below */
+@media screen and (max-width: 400px) {
+    .flower { bottom: 8vh; }
+    .tulip-head { width: 12vw; height: 12vw; }
+    .petal { width: 8vw; height: 9vw; }
+    .stem { width: 1vw; }
+    .leaf { width: 6vw; height: 5vw; }
+    .heart { width: 4vw; height: 3.5vw; }
+
+        .ground-layers {
+    position: absolute; /* stays at bottom */
+    bottom: -3vh;          /* always at the bottom */
+    left: 0;
+    width: 102%;        /* full width */
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+}
+
+.grass-top {
+    height: 5vh; /* scales with viewport */
+    background: #27ae60;
+    border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+    box-shadow: 0 -0.5vh 1.5vh rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.soil {
+    height: 8vh; /* scales with viewport */
+    background: #4a3728;
+    flex-shrink: 0;
+}
+}
+
+.floating-image {
+    position: absolute;
+    width: 100px;       /* adjust size */
+    height: 100px;      /* or auto to keep ratio */
+    object-fit: cover; /* keep aspect ratio */
+    animation: floatUp 8s linear infinite;
+    z-index: 1;
+}
+
+/* Same float animation as hearts */
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    30% { opacity: 0.9; }
+    50% {opacity: 0.5}
+    100% { transform: translateY(-110vh) rotate(200deg); opacity: 0; }
+}
+
+
